@@ -38,9 +38,30 @@ bool GameScreen::HandleEvent(const sf::Event& e) {
 }
 
 void GameScreen::Update(float dt) {
-	if(!m_mView || !player) return;
-	m_mView->setCenter( utility::ClampToMap( player->Coord(), CFG().windowWidth, CFG().windowHeight, CFG().mapWidth, CFG().mapHeight) );
+	if (!m_mView || !player) return;
 
+	const float deadZoneRadius = 100.f; // radius of the "imaginary circle" in pixels (move to CFG() if you like)
+
+	sf::Vector2f camCenter = m_mView->getCenter();
+	sf::Vector2f playerPos = player->Coord();
+
+	sf::Vector2f offset = playerPos - camCenter;
+	float dist = std::sqrt(offset.x * offset.x + offset.y * offset.y);
+
+	if (dist > deadZoneRadius) {
+		// Direction from camera to player
+		sf::Vector2f dir = offset / dist;
+
+		// Place the camera so the player is exactly on the circle's edge
+		camCenter = playerPos - dir * deadZoneRadius;
+	}
+
+	// Keep the camera inside the map
+	camCenter = utility::ClampToMap(camCenter,
+	                                CFG().windowWidth, CFG().windowHeight,
+	                                CFG().mapWidth, CFG().mapHeight);
+
+	m_mView->setCenter(camCenter);
 	m_xWindow.setView(*m_mView);
 }
 

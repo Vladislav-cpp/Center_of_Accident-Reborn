@@ -7,7 +7,7 @@
 #include <cmath>
 #include <limits>
 
-void AIManager::Update(float dt, bool bExecuteCommands = true) {
+void AIManager::Update(float dt, bool bExecuteCommands) {
 	for(auto& point : m_xSpawnPoints) {
 
 		if( point.m_iSpawned >= point.m_iMaxBots || !point.m_xSpawnTimer.IsFinished() ) continue;
