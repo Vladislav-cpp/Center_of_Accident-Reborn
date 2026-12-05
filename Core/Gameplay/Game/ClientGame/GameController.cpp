@@ -7,14 +7,12 @@
 
 #include "CharacterFactory.h"
 #include "StaticStatsUfo.h"
-#include "CollisionSystem.h"
-#include "HealthSystem.h"
 #include "HumenPlayerController.h"
 #include "ActionHandler.h"
 #include "World.h"
 #include "InputState.h"
-#include "ClientNetworkSystem.h"
 #include "SoundManager.h"
+
 
 void GameController::InitializeOnline(uint32_t myID) {
 
@@ -75,31 +73,41 @@ void GameController::UpdateOffline(float dt) {
 		if(MovementCommand* movement = dynamic_cast<MovementCommand*>(c.get()) ) {
 			movement->SetDT(dt);
 		} else {
-			SoundMg().PlaySound("Resources/sound and music/shot.ogg");
+			//SoundMg().PlaySound("Resources/sound and music/shot.ogg");
 		}
 
-		c->Execute();
+		//c->Execute();
 	}
 
-	m_mAIManager->Update(dt);
+	m_mAIManager->Update(dt, false);
 
-	// calculate world state for each object
-	//	- arguments
-	// ai commands 
-	// Projectiles commands
-	// m_mCommand
+	Commands allCommands;
 
-	//
-	// acamulate all commands and execute them
-	// CollSys -> HealthSys
-	//
-	for( auto& ai : WProjectiles() ) for( auto& comand : ai->GetController()->GenerateCommands(dt) ) comand->Execute();
+	for (auto& ai : WAIPlayers()) {
 
-	CollSys().UpdateCollisions();
-	HealthSys().Update();
+		auto commands = ai->GetController()->GenerateCommands(dt);
 
+		allCommands.m_mAIs.insert(
+			allCommands.m_mAIs.end(),
+			std::make_move_iterator(commands.begin()),
+			std::make_move_iterator(commands.end())
+		);
+	}
 
-	m_mCommand.clear();
+	for (auto& pr : WProjectiles()) {
+
+		auto commands = pr->GetController()->GenerateCommands(dt);
+
+		allCommands.m_mProjectile.insert(
+			allCommands.m_mProjectile.end(),
+			std::make_move_iterator(commands.begin()),
+			std::make_move_iterator(commands.end())
+		);
+	}
+
+	allCommands.m_mPlayers = std::move(m_mCommand);
+
+	m_mWorldSimulation->Update( std::move( allCommands ) );
 }
 
 bool GameController::HandleEvent(const InputState& state) {

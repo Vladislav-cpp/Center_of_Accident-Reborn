@@ -3,7 +3,6 @@
 #include "PlayerCharacter.h"
 #include "Projectile.h"
 #include "World.h"
-#include "GameTime.h"
 #include "Config.h"
 #include "UIType.h"
 #include "ServerNetworkSystem.h"

@@ -54,6 +54,8 @@ void DrawDebugCapsule( sf::RenderWindow& window, const sf::Sprite& sprite, sf::C
 	sf::FloatRect bounds = sprite.getLocalBounds();
 	sf::Vector2f pos = bounds.position; // (x,y)
 	sf::Vector2f size = bounds.size;    // (w,h)
+
+    //if(bounds.position.x == 0 && bounds.position.y == 0) __debugbreak();
 	
 	// Радіус капсули — половина висоти з урахуванням масштабу
 	float radius = (size.y * 0.5f) * sprite.getScale().y;

@@ -8,7 +8,7 @@ const static std::map<net::ConnectionState, std::string> s_connectionImages = {
 	{ net::ConnectionState::Failed, "Resources/Images/ConnectionStatus/connecting_failed.png" }
 };
  
-GlobalOverlay::GlobalOverlay(sf::RenderWindow& window, std::shared_ptr<EventBus> m_mUIEvents) : Screen(window, m_mUIEvents) {
+GlobalOverlay::GlobalOverlay(sf::RenderWindow* window, std::shared_ptr<EventBus> m_mUIEvents) : Screen(window, m_mUIEvents) {
 
 	m_xSubType = ScreenSubType::GlobalOverlay;
 
@@ -44,5 +44,5 @@ void GlobalOverlay::Update(float dt) {
 void GlobalOverlay::Draw(float dt) {
 	Update(dt);
 	
-	m_uConnectionStatus->Draw(m_xWindow);
+	m_uConnectionStatus->Draw(*m_xWindow);
 }

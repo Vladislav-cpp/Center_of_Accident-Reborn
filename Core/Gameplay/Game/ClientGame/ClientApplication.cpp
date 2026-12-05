@@ -89,6 +89,17 @@ void ClientApplication::Run() {
 void ClientApplication::ProcessEvents() {
 
 	while( auto event = m_mWindow->pollEvent() ) {
+		if (const auto* released = event->getIf<sf::Event::MouseButtonReleased>()) {
+			const sf::Vector2f world = m_mWindow->mapPixelToCoords(released->position);
+			auto mousePos = sf::Mouse::getPosition(*m_mWindow);
+
+			//std::cerr << "[Loop] Released from pollEvent"
+			//		  << " button=" << static_cast<int>(released->button)
+			//		  << " pixel=(" << released->position.x << ", " << released->position.y << ")"
+			//		  << " world=(" << world.x << ", " << world.y << ")"
+			//		  << " mousePos=(" << mousePos.x << ", " << mousePos.y << ")\n";
+		
+		}
 
 		// перевірка на закриття вікна
 		if( event->is<sf::Event::Closed>() ) {

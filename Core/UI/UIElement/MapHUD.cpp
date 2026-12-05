@@ -10,17 +10,17 @@ const static std::string s_sSheet = "Resources/images/Sprite Sheet.png";
 const static std::string s_sMistral = "Resources/type/Mistral.ttf";
 // coin(s_sCoin, 0, 0, 15, 16, 16, 8),
 // life_(s_sSheet, 0, 0, 35, 32, 0, 0),
-MapHUD::MapHUD(std::shared_ptr<const PlayerCharacter> pl)
-	: player(pl), text—oin(font, { "x"+std::to_string( 0 ) }, 35), textLife(font, "x"+std::to_string( 0 ), 35) {
+MapHUD::MapHUD(std::shared_ptr<const PlayerCharacter> pl, sf::RenderWindow* window)
+	: player(pl), text—oin(font, { "x"+std::to_string( 0 ) }, 35), textLife(font, "x"+std::to_string( 0 ), 35), UIElement(window) {
 	
 	assert( font.openFromFile(s_sMistral) ); // "Font file not found or could not be opened"
 
-	coin = new UIElement();
+	coin = new UIElement(window);
 	coin->SetCoord( {10, 10} );
 	coin->GetSprite().setScale({2, 2});
 	coin->SetData(s_sCoin, {0, 0}, {15, 16}, 16, 8);
 
-	life = new UIElement();
+	life = new UIElement(window);
 	life->SetCoord( {8, 45} );
 	life->SetData(s_sSheet, {0, 0}, {35, 32}, 0, 0);
 

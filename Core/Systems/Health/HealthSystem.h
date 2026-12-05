@@ -2,8 +2,8 @@
 #include <map>
 #include <SFML/System/Vector2.hpp>
 #include <ImplSingleton.h>
+#include <GameTime.h>
 
-class GameTimer;
 class ServerNetworkSystem;
 
 class HealthSystem : public ImplSingleton<HealthSystem> {

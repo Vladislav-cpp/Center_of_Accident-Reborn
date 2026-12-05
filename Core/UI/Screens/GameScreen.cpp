@@ -8,11 +8,11 @@
 static const std::string m_sMusic = "Resources/sound and music/background music.ogg";
 
 
-GameScreen::GameScreen(sf::RenderWindow& window, std::shared_ptr<EventBus> m_mUIEvents) : Screen(window, m_mUIEvents) {
+GameScreen::GameScreen(sf::RenderWindow* window, std::shared_ptr<EventBus> m_mUIEvents) : Screen(window, m_mUIEvents) {
 
 	m_xSubType = ScreenSubType::GameScreen;
 
-	m_uBackground.SetData("Resources/images/background.png", {0, 0},{ CFG().mapWidth , CFG().mapHeight }, 0, 0 );
+	SetData("Resources/images/background.png", {0, 0},{ CFG().mapWidth , CFG().mapHeight }, 0, 0 );
 
 
 	// --- MUSIC ---
@@ -21,7 +21,7 @@ GameScreen::GameScreen(sf::RenderWindow& window, std::shared_ptr<EventBus> m_mUI
 	// TODO m_pHUD = new MapHUD(m_xScreens.m_xSession.m_xPlayer);
 
 	m_mUIEvents->Subscribe<HUDInitData>([this](const HUDInitData& uiData) {
-		m_pHUD = new MapHUD(uiData.player);
+		m_pHUD = new MapHUD( uiData.player, m_xWindow);
 		this->player = uiData.player;
 	});
 
@@ -62,13 +62,11 @@ void GameScreen::Update(float dt) {
 	                                CFG().mapWidth, CFG().mapHeight);
 
 	m_mView->setCenter(camCenter);
-	m_xWindow.setView(*m_mView);
+	m_xWindow->setView(*m_mView);
 }
 
 void GameScreen::Draw(float dt) {
 	Update(dt);
-	
-	m_uBackground.Draw(m_xWindow);
 
-	if( m_pHUD ) m_pHUD->Draw(m_xWindow, dt);
+	if( m_pHUD ) m_pHUD->Draw(*m_xWindow, dt);
 }

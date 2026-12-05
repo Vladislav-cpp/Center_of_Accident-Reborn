@@ -5,7 +5,7 @@ class PlayerCharacter;
 
 class MapHUD : public UIElement {
 	public:
-	MapHUD(std::shared_ptr<const PlayerCharacter> pl);
+	MapHUD(std::shared_ptr<const PlayerCharacter> pl, sf::RenderWindow* window);
 
 	public:
 	void Draw(sf::RenderWindow& app, int time = 0);

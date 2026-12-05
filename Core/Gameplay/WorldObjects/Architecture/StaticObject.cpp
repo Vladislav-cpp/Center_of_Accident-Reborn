@@ -22,7 +22,7 @@ void StaticObject::SetID(int id) {
 void StaticObject::AddUI(UIType type, UIElement* uiElement) {
 	m_vUIViews[type] = uiElement;
 
-	uiElement->Update();
+	uiElement->Reload();
 }
 
 void StaticObject::ChangeUIState(UIState newState) {

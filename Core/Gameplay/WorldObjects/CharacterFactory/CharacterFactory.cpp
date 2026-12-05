@@ -33,7 +33,7 @@ void CharacterFactory::CustomStep(std::shared_ptr<StaticObject> object, IStaticS
 		bounds.size.x * scale.x,	// width
 		bounds.size.y * scale.y		// height
 	};
-	HPLabel* hpLable = new HPLabel();	
+	HPLabel* hpLable = new HPLabel( object->GetUI()->m_xWindow );
 
 	hpLable->InitForObject(object->Coord(), size, dynamicStats.m_iHP);
 	object->AddUI( hpLable->GetType(), hpLable );

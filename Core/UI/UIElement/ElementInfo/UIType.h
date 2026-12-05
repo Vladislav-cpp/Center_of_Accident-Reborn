@@ -19,7 +19,7 @@
     X( MainMenuOption )     
 
 
-
+// TODO delete this
 enum class UIType {
 #define AS_ENUM(name) name,
     UI_TYPE_LIST(AS_ENUM)

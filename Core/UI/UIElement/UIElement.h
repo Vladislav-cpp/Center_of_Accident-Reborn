@@ -8,6 +8,7 @@ class UIElement {
 
 	public:
 	UIElement() : m_xSprite(m_xTexture) {};
+	UIElement(sf::RenderWindow* window) : m_xSprite(m_xTexture), m_xWindow(window) {};
 	virtual ~UIElement() {};
 
 	virtual UIElement* Clone() const {
@@ -16,12 +17,13 @@ class UIElement {
 
 	public:
 	void CreateSimpleSquare(sf::Vector2u size, sf::Color color);
+
 	virtual void SetData(std::string fileName, sf::Vector2i frameOffset, sf::Vector2i proportions, int distanceAnimation, int numberFrames);
 	virtual void Animation(float time);
 	virtual void Draw(sf::RenderWindow& app, float time = 0);
 
 	public:
-	virtual void Update();
+	virtual void Reload( std::string fileName = "");
 	virtual void SetCoord(sf::Vector2f position);
 	virtual void ChangeState(UIState newState);
 
@@ -31,7 +33,7 @@ class UIElement {
 	}
 
 	bool Contains(sf::Vector2i point) const {
-		return m_xSprite.getGlobalBounds().contains( sf::Vector2f(point) );
+		return Contains( sf::Vector2f(point) );
 	}
 
 	public:
@@ -45,8 +47,9 @@ class UIElement {
 	sf::Texture m_xTexture{};
 	sf::Sprite m_xSprite;
 
-	protected:
+	public:
 	sf::Vector2f m_vSpriteScale = {0, 0};
+	//protected:
 	sf::Vector2f m_vSpriteOrigin = {0, 0};
 	sf::Vector2f m_vPosition = {0, 0};
 	sf::Vector2i m_vProportions = {1, 1};
@@ -54,8 +57,11 @@ class UIElement {
 	int m_iDistanceAnimation = 0;
 	int m_iNumberFrames = 0;
 
-	std::string m_sTextureFile;
+	std::string m_sBaseTextureFile;
 	float m_fCurentFrame = 0;
+
+	public:
+	sf::RenderWindow* m_xWindow;
 
 	public:
 	UIType m_xType = UIType::Unknown;

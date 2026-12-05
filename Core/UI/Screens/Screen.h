@@ -6,9 +6,9 @@
 
 class ScreenManager;
 
-class Screen : public UIElement  {
+class Screen : public UIElement {
 	public:
-	Screen(sf::RenderWindow& window, std::shared_ptr<EventBus> m_mUIEvents) : m_xWindow(window), m_mUIEvents(m_mUIEvents) {
+	Screen(sf::RenderWindow* window, std::shared_ptr<EventBus> m_mUIEvents) : UIElement(window), m_mUIEvents(m_mUIEvents) {
 		m_xType = UIType::Screen;
 	}
 
@@ -29,7 +29,6 @@ class Screen : public UIElement  {
 	virtual void Update(float dt = 0) = 0;
 
 	protected:
-	sf::RenderWindow& m_xWindow;
 	std::shared_ptr<EventBus> m_mUIEvents = nullptr;
 
 	ScreenSubType m_xSubType = ScreenSubType::None;

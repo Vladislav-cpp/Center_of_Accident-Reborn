@@ -9,6 +9,7 @@ class Projectile : public AICharacter {
 	Projectile(sf::Vector2f startCoord, sf::Vector2f targetCoord) : m_vStartCoord(startCoord), m_vTargetCoord(targetCoord) {
 		m_vCoord = m_vStartCoord;// TODO міняти через функцію зоб викликалось автоматично OnCoordChange
 		OnCoordChange();
+		if(m_vCoord.x == 0 && m_vCoord.y == 0) __debugbreak();
 
 		auto [st_x, st_y] = m_vStartCoord;
 		auto [tg_x, tg_y] = m_vTargetCoord;
@@ -28,6 +29,7 @@ class Projectile : public AICharacter {
 	virtual void AddUI(UIType type, UIElement* uiElement) override {
 		AICharacter::AddUI(type, uiElement);
 		SetRotate(m_fAngle);
+		SetCoord(m_vCoord);
 	};
 
 	void SetRotate(float angle) {

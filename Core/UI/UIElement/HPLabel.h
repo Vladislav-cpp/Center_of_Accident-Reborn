@@ -3,7 +3,7 @@
 
 class HPLabel : public UIElement {
     public:
-    HPLabel();
+    HPLabel(sf::RenderWindow* window);
 
     HPLabel* Clone() const override {
         return new HPLabel(*this);
@@ -14,8 +14,6 @@ class HPLabel : public UIElement {
 
     // встановити HP
     void SetHP(int hp);
-
-    void Update() override {};
 
     // перемістити при русі об’єкта
     void SetCoord(sf::Vector2f position) override;

@@ -1,6 +1,6 @@
 #include "HPLabel.h"
 
-HPLabel::HPLabel() {
+HPLabel::HPLabel(sf::RenderWindow* window) : UIElement(window) {
     // фон
     m_BackgroundBar.setFillColor(sf::Color(50, 50, 50, 200));
     // HP бар

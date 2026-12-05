@@ -14,6 +14,7 @@ public:
     void ActionsImput(const sf::Event& event);
     InputState Update();
 
+    sf::Event SimulateEvent();
 private:
     sf::RenderWindow* m_xWindow = nullptr;
     InputState m_xState;

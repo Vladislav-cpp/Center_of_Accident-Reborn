@@ -7,7 +7,7 @@ class EventBus;
 
 class GlobalOverlay : public Screen {
 	public:
-	GlobalOverlay(sf::RenderWindow& window, std::shared_ptr<EventBus> m_mUIEvents);
+	GlobalOverlay(sf::RenderWindow* window, std::shared_ptr<EventBus> m_mUIEvents);
 
 	virtual bool HandleEvent(const sf::Event& e) override { return true; }; // eate all event !!!!
 	virtual void Update(float dt) override;

@@ -10,7 +10,7 @@ REFLECT_TYPE(
 			//		REFLECT_FIELD(UIElement, m_xTexture),
 			//        REFLECT_FIELD(UIElement, m_xSprite),
 					REFLECT_FIELD(UIElement, m_vPosition),
-					REFLECT_FIELD(UIElement, m_sTextureFile),
+					REFLECT_FIELD(UIElement, m_sBaseTextureFile),
 					REFLECT_FIELD(UIElement, m_vProportions),
 					REFLECT_FIELD(UIElement, m_iDistanceAnimation),
 					REFLECT_FIELD(UIElement, m_iNumberFrames),
@@ -32,7 +32,7 @@ void UIElement::CreateSimpleSquare(sf::Vector2u size, sf::Color color) {
 
     if(!m_xTexture.loadFromImage(image)) {
         std::cerr << "Failed to create texture\n";
-        return throw std::runtime_error("Failed to load texture from file: " + m_sTextureFile);
+        return throw std::runtime_error("Failed to load texture from file: " + m_sBaseTextureFile);
     }
 
     m_xSprite.setTexture(m_xTexture, true);
@@ -40,9 +40,12 @@ void UIElement::CreateSimpleSquare(sf::Vector2u size, sf::Color color) {
         static_cast<int>(size.x),
         static_cast<int>(size.y)
     }));
+
+	m_sBaseTextureFile.clear();
 }
 
 void UIElement::SetData(std::string fileName, sf::Vector2i frameOffset, sf::Vector2i proportions, int distanceAnimation, int numberFrames) {
+	m_sBaseTextureFile = fileName;
 	auto bLoad = m_xTexture.loadFromFile(fileName);
 	if( !bLoad ) std::cerr << "wrong load file - " << fileName << std::endl;
 
@@ -75,9 +78,14 @@ void UIElement::Draw(sf::RenderWindow& app, float time) {
 	app.draw(m_xSprite);
 }
 
-void UIElement::Update() {
-	//if( m_sTextureFile.empty() ) return;
-	if( !m_xTexture.loadFromFile(m_sTextureFile) ) throw std::runtime_error("Failed to load texture from file: " + m_sTextureFile);
+void UIElement::Reload(std::string fileName) {
+	auto textureFile = fileName.empty() ? m_sBaseTextureFile : fileName;
+
+	//if( m_sBaseTextureFile.empty() ) return;
+	if( !m_xTexture.loadFromFile(textureFile) ) {
+		return;
+		//throw std::runtime_error("Failed to load texture from file: " + textureFile);
+	}
 
 	m_xSprite.setTexture(m_xTexture, true);
 	m_xSprite.setTextureRect(sf::IntRect(m_vFrameOffset, m_vProportions));

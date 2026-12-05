@@ -91,3 +91,21 @@ InputState ActionHandler::Update() {
 
     return m_xState;
 }
+
+sf::Event ActionHandler::SimulateEvent() {
+    if( !m_xWindow->hasFocus() ) {
+        return sf::Event::MouseEntered{};   // "порожня"
+    }
+
+    const sf::Vector2i mousePos = sf::Mouse::getPosition(*m_xWindow);
+
+    if( sf::Mouse::isButtonPressed(sf::Mouse::Button::Left) ) {
+
+        return sf::Event::MouseButtonPressed {
+            .button = sf::Mouse::Button::Left, .position = mousePos
+        };
+
+    }
+
+    return sf::Event::MouseMoved{ .position = mousePos };
+}

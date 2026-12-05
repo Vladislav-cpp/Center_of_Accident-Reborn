@@ -24,9 +24,9 @@ void ScreenManager::Initialize() {
 
 	m_mWindow->setView(m_mView);
 
-	Push( std::make_unique<GameScreen>(		*m_mWindow, m_mUIEvents) );
-	Push( std::make_unique<GlobalOverlay>(	*m_mWindow, m_mUIEvents) );
-	Push( std::make_unique<MainMenuScreen>(	*m_mWindow, m_mUIEvents) );
+	Push( std::make_unique<GameScreen>(		m_mWindow, m_mUIEvents) );
+	Push( std::make_unique<GlobalOverlay>(	m_mWindow, m_mUIEvents) );
+	Push( std::make_unique<MainMenuScreen>(	m_mWindow, m_mUIEvents) );
 
 	GameScreen* gameScreen = dynamic_cast<GameScreen*>( m_xStack[ScreenSubType::GameScreen].get() );
 	gameScreen->SetView( &m_mView );

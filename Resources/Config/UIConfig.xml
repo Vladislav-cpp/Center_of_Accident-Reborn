@@ -1,7 +1,7 @@
 <UI>
     <UIElement
 		NodeName="Ufo_1"
-        m_sTextureFile="Resources/images/ufo.png"
+        m_sBaseTextureFile="Resources/images/ufo.png"
 		m_fAnimationSpeed=25
 		m_vProportions={97, 97}
 	    m_iNumberFrames=20
@@ -14,7 +14,7 @@
 
 	<UIElement
 		NodeName="Dust_1"
-		m_sTextureFile="Resources/images/Ufos.png"
+		m_sBaseTextureFile="Resources/images/Ufos.png"
 		m_fAnimationSpeed=10
 		m_vProportions={151, 134}
 		m_iNumberFrames=4
@@ -26,7 +26,7 @@
 
 	<UIElement
 		NodeName="Chuck_1"
-		m_sTextureFile="Resources/images/Projectiles/11.png"
+		m_sBaseTextureFile="Resources/images/Projectiles/11.png"
 		m_fAnimationSpeed=0.0
 		m_vProportions={182, 50}
 		m_iNumberFrames=0
@@ -39,7 +39,7 @@
 	
 	<UIElement
 		NodeName="shield3"
-		m_sTextureFile="Resources/images/shield3.png"
+		m_sBaseTextureFile="Resources/images/shield3.png"
 		m_fAnimationSpeed=4
 		m_vProportions={284, 284}
 		m_iNumberFrames=11
@@ -52,7 +52,7 @@
 	
 	<UIElement
 		NodeName="ConnectionState"
-		m_sTextureFile=""
+		m_sBaseTextureFile=""
 		m_fAnimationSpeed=0
 		m_vProportions={50, 50}
 		m_iNumberFrames=0

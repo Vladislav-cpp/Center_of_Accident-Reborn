@@ -8,7 +8,7 @@ class PlayerCharacter;
 
 class GameScreen : public Screen {
 	public:
-	GameScreen(sf::RenderWindow& window, std::shared_ptr<EventBus> m_mUIEvents);
+	GameScreen(sf::RenderWindow* window, std::shared_ptr<EventBus> m_mUIEvents);
 	~GameScreen();
 
 	virtual bool HandleEvent(const sf::Event& e) override;
@@ -21,8 +21,6 @@ class GameScreen : public Screen {
 	void SetView(sf::View* view) {m_mView = view; };
 
 	private:
-	UIElement m_uBackground;
-
 	// заготовка під HUD
 	MapHUD* m_pHUD = nullptr;
 	sf::View* m_mView = nullptr;

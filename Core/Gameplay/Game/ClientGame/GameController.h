@@ -1,6 +1,7 @@
 #pragma once
 #include "HumenPlayerController.h"
 #include "AIManager.h"
+#include "WorldSimulationSystem.h"
 
 class EventBus;
 class GameState;
@@ -17,7 +18,10 @@ public:
 		GameState& state,
 		EventBus& events,
 		ClientNetworkSystem& net
-	) : m_mState(state), m_mModelEvents(events), m_mNetwork(net) {};
+	) : m_mState(state), m_mModelEvents(events), m_mNetwork(net) {
+
+		m_mWorldSimulation = std::make_unique<WorldSimulation>();
+	};
 
 public:
 	void InitializeOnline(uint32_t myID);
@@ -36,6 +40,7 @@ private:
 	ClientNetworkSystem&	m_mNetwork;
 
 private:
+	std::unique_ptr<WorldSimulation>		m_mWorldSimulation;
 	std::unique_ptr<AIManager>				m_mAIManager;
 	std::vector<std::unique_ptr<Command>>	m_mCommand;
 };

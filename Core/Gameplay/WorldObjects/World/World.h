@@ -22,6 +22,15 @@ class World : public ImplSingleton<World>  {
 
 };
 
+struct Commands {
+	std::vector<std::unique_ptr<Command>> m_mProjectile;
+	std::vector<std::unique_ptr<Command>> m_mAIs;
+	std::vector<std::unique_ptr<Command>> m_mPlayers;
+
+//	std::vector<std::unique_ptr<Command>> m_mAllCommands;
+};
+
+
 inline World& W() { return World::Instance(); }
 
 inline auto& WProjectiles() { return World::Instance().projectiles; }
