@@ -1,6 +1,6 @@
 #pragma once
 #include <unordered_map>
-#include "StaticStatsProjectile.h"
+#include "ICharacterStats.h"
 #include "CharacterFactory.h"
 #include "NetworkCommon.h"
 

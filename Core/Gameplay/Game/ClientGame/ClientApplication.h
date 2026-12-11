@@ -23,7 +23,6 @@ private:
 	void ProcessEvents();
 
 	void Update(float dt);
-	void UpdateInterface(float dt);
 	void UpdateOnlineGame(float dt);
 	void UpdateOfflineGame(float dt);
 

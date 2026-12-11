@@ -7,6 +7,7 @@ class PlayerCharacter : public MovableObject {
 	virtual ~PlayerCharacter() {};
 
 	PlayerCharacter() {
+		/*
 		auto objects = reflection::Ref.m_xUI_Objects;
 
 		auto shield3 = std::find_if(objects.begin(), objects.end(),
@@ -16,19 +17,21 @@ class PlayerCharacter : public MovableObject {
 			uiElem->ChangeState(UIState::Hidden);
 			AddUI( uiElem->GetType(), uiElem->Clone() );
 		}
+		*/
 
 	};
 
 	void SetInvulnerable(bool bInvulnerable) {
-		auto newState = bInvulnerable ? UIState::Visible : UIState::Hidden;
-		ChangeUIState(UIType::Shield, newState);
+		//auto newState = bInvulnerable ? UIState::Visible : UIState::Hidden;
+		//ChangeUIState(UIType::Shield, newState);
 	}
 
 	bool IsInvulnerable() {
-		return GetUI(UIType::Shield)->GetState() == UIState::Visible;
+		//return GetUI(UIType::Shield)->GetState() == UIState::Visible;
+		return false;
 	}
 
-	virtual void ApplyDamage(int damage) override {
+	virtual void ApplyDamage(float damage) override {
 		if( !IsInvulnerable() ) MovableObject::ApplyDamage(damage);
 	}
 

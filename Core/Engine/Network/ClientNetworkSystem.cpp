@@ -4,9 +4,7 @@
 #include "AICharacter.h"
 #include "Projectile.h"
 #include "CharacterFactory.h"
-#include "StaticStatsDust.h"
-#include "StaticStatsUfo.h"
-#include "StaticStatsProjectile.h"
+#include "ICharacterStats.h"
 #include "FireCommand.h"
 #include "EventBus.h"
 #include "GameState.h"
@@ -84,11 +82,12 @@ void ClientNetworkSystem::Update_TCP() {
 
 			for(auto& [id, desc] : PlayerRst) {
 				if(id==m_iMyID) continue;
+				auto copyStat = GlobalObjectStats[1];
+				copyStat.Stats[StatType::Health] = desc.HP;
 
-				auto pl = CharacterFactory::Instance().CreateHumanPlayer<StaticStatsUfo>(-1);
+				auto pl = CharacterFactory::Instance().CreateMapObject<PlayerCharacter>(GlobalObjectStats[1]);
 				pl->SetID(id);
 				pl->SetCoord(desc.m_vCoord);
-				pl->SetHP(desc.HP);
 			}
 
 			break;
@@ -97,9 +96,13 @@ void ClientNetworkSystem::Update_TCP() {
 		case(MsgTypes::S2C_AddProjectile): {
 			ProjectileDescription desc;
 			tcp_inMsg>>desc;
-			auto projectile = CharacterFactory::Instance().CreateAIPlayer<StaticStatsProjectile, Projectile>( desc.ID, desc.PlayerPos, desc.MousePos);
+			// TODO find desc and get NestedStats
+			auto copyStats = GunChuck;
+			copyStats.Stats[StatType::OwnerID] = desc.OwnerID;
+
+			auto projectile = CharacterFactory::Instance().CreateMapObject<Projectile>(copyStats);
+
 			projectile->SetID(desc.ID);
-			projectile->SetOwnerID(desc.OwnerID);
 			projectile->SetCoord(desc.m_vCoord);
 
 			break;
@@ -165,7 +168,7 @@ void ClientNetworkSystem::SendPlayerState(std::shared_ptr<PlayerCharacter> playe
 
 	PlayerDescription outdata;
 	outdata.ID = GetMyID();
-	outdata.m_vCoord = player->Coord();
+	outdata.m_vCoord = player->GetStats()->GetCoord();
 	//outdata.HP = player->HP();
  
 	net::message<MsgTypes> msg;
@@ -181,9 +184,9 @@ void ClientNetworkSystem::SendCommand(Command* comm) {
 		ProjectileDescription desc;
 		auto pl = rawFireCommand->Object();
 
-		desc.OwnerID = pl->ID();
+		desc.OwnerID = pl->GetStats()->GetID();
 		desc.MousePos = rawFireCommand->GetMousePosition();
-		desc.PlayerPos = pl->Coord();
+		desc.PlayerPos = pl->GetStats()->GetCoord();
 
 		net::message<MsgTypes> msg;
 		msg.header.id = MsgTypes::C2S_FireProjectile;
@@ -304,7 +307,7 @@ void ClientNetworkSystem::InterpolateEntities(const WorldState& stateA, const Wo
 void ClientNetworkSystem::WorldUpdate(const WorldState& worldState) {
 	//if(player==nullptr) return;a
 
-	// === 1. Видаляємо об’єкти, яких нема в мапах ===
+	// === 1. Видаляємо об’єкти, яких нема в мапах  ===
 	kill_if_not_in_worldstate( WAllObjects(), worldState, m_iMyID );
 
 	kill_if_not_in_map( WAIPlayers(), worldState.BotsRst );
@@ -317,11 +320,11 @@ void ClientNetworkSystem::WorldUpdate(const WorldState& worldState) {
 	for(auto& [id, st] : worldState.PlayerRst) {	
 
 		auto it = std::find_if(WHumanPlayers().begin(), WHumanPlayers().end(),
-			[&](const auto& o){ return o->ID() == id; });
+			[&](const auto& o){ return o->GetStats()->GetID() == id; });
 
 		if( it != WHumanPlayers().end() ) {
 
-			(*it)->SetHP(st.HP);
+			(*it)->m_pStats->Apply( { .stat = StatType::Health, .type = ModifierType::Set, .value = (float)st.HP} );
 
 			if(m_iMyID == id) continue;
 			if(id == 0) __debugbreak();
@@ -332,12 +335,12 @@ void ClientNetworkSystem::WorldUpdate(const WorldState& worldState) {
 	// Боти
 	for (auto& [id, st] : worldState.BotsRst) {
 		auto it = std::find_if(WAIPlayers().begin(), WAIPlayers().end(),
-			[&](const auto& o){ return o->ID() == id; });
+			[&](const auto& o){ return o->GetStats()->GetID() == id; });
 
 		if (it != WAIPlayers().end())
 		{
 			(*it)->SetCoord(st.m_vCoord);
-			(*it)->SetHP(st.HP);
+			(*it)->m_pStats->Apply( { .stat = StatType::Health, .type = ModifierType::Set, .value = (float)st.HP} );
 		}
 	}
 
@@ -345,12 +348,12 @@ void ClientNetworkSystem::WorldUpdate(const WorldState& worldState) {
 	for (auto& [id, st] : worldState.Projectiles)
 	{
 		auto it = std::find_if(WProjectiles().begin(), WProjectiles().end(),
-			[&](const auto& o){ return o->ID() == id; });
+			[&](const auto& o){ return o->GetStats()->GetID() == id; });
 
 		if(it != WProjectiles().end())
 		{
 			(*it)->SetCoord(st.m_vCoord);
-			(*it)->SetRotate(st.Angle);
+			(*it)->m_pStats->Apply( { .stat = StatType::RotationAngle, .type = ModifierType::Set, .value = st.Angle} );
 		}
 	}
 

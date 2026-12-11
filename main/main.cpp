@@ -7,10 +7,11 @@
 #include "Utility.hpp"
 #include <SFML/System/Vector2.hpp>
 #include "CharacterFactory.h"
-#include "StaticStatsUfo.h"
+#include "ICharacterStats.h"
 #define CUTE_C2_IMPLEMENTATION
 #include "cute_c2.h"
 #include "UIType.h"
+#include "Utility.h"
 
 void register_basic_type_parsers() {
     reflection::Ref.register_type_parser<sf::Vector2i>([](void* ptr, const std::vector<std::string>& v){
@@ -101,3 +102,5 @@ int main() {
 // +- такс по 1 відправляти створення/додавання гравців // також розібратись шо там по UDP передається але взагалі не юзається
 // *- зробити щось з розширенням 
 // Placement new
+// короче в StaticObject розділити основного чарактера і його візуал зробити поінтер на якийсь UI а потом вже цей UI накручувать в CharacterFactory
+// зробить щоб UIElement міг би мати свій власний ObjectStats і щоб він міг би підписуватись на зміни HP і таке інше

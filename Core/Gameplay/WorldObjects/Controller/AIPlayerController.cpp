@@ -8,7 +8,7 @@ std::vector<std::unique_ptr<Command>> AIPlayerController::GenerateCommands(float
 	std::vector<std::unique_ptr<Command>> commands;
 
 	for( auto& behavior : m_vBehaviors ) {
-		behavior->ai = std::dynamic_pointer_cast<AICharacter>(m_pObject);
+		behavior->ai = std::dynamic_pointer_cast<AICharacter>(m_pObject.lock());
 		behavior->pl = player;
 
 		for( auto& comand : behavior->GenerateCommands(dt) ) commands.push_back( std::move(comand) );
@@ -25,8 +25,8 @@ std::shared_ptr<PlayerCharacter> AIPlayerController::EnemyPlayer() {
 	return player;
 }
 
-void AIPlayerController::AddBehavior(std::vector<std::shared_ptr<IBehaviorState>>& behaviors) {
-	for(auto& behavior : behaviors) m_vBehaviors.push_back( behavior );
+void AIPlayerController::AddBehavior(std::shared_ptr<IBehaviorState> behavior) {
+	m_vBehaviors.push_back( behavior );
 }
 
 	//if( auto moveCommand = CreateMoveCommand(); moveCommand != nullptr ) commands.push_back( std::move(moveCommand) );

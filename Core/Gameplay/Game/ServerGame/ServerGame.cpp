@@ -5,6 +5,7 @@
 #include "CollisionSystem.h"
 #include "AIManager.h"
 #include "HealthSystem.h"
+#include "AICharacter.h"
 
 ServerGame::ServerGame() {	
 	m_xNetwork = new ServerNetworkSystem(60000);

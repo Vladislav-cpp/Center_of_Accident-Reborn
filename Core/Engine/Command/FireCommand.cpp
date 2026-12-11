@@ -1,15 +1,15 @@
 #include "FireCommand.h"
 #include "PlayerCharacter.h"
-#include "Projectile.h"
 #include "CharacterFactory.h"
+#include "Projectile.h"
+
 #include <SFML/System/Vector2.hpp>
-#include "StaticStatsProjectile.h"
 
 void FireCommand::Execute() {
 	auto player = dynamic_pointer_cast<PlayerCharacter>(m_pObject);
-	
-	auto ch = CharacterFactory::Instance().CreateAIPlayer<StaticStatsProjectile, Projectile>(0, player->Coord(), m_vMousePosition);
-	ch->SetOwnerID( player->ID() );
+	auto& NestedStats = player->GetStats()->GetNestedStats("Chuck");
+
+	auto ch = CharacterFactory::Instance().CreateMapObject<Projectile>(NestedStats);
 }
 
 void FireCommand::SetMousePosition(sf::Vector2f position) {

@@ -1,7 +1,7 @@
 #include "AIManager.h"
 #include "CharacterFactory.h"
 #include "Config.h"
-#include "StaticStatsDust.h"
+#include "ICharacterStats.h"
 #include "World.h"
 
 #include <cmath>

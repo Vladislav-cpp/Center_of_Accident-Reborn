@@ -20,11 +20,13 @@ class TimeSystem : public ImplSingleton<TimeSystem> {
 	~TimeSystem() = default;
 
 	// Клієнтський режим: виміряти реальний час з попереднього виклику.
-	void Tick() {
+	float Tick() {
 		float now = m_clock.getElapsedTime().asSeconds();
 		m_delta = now - m_total;
 		m_total = now;
 		++m_tickIndex;
+
+		return m_delta;
 	}
 
 	// Серверний режим: фіксований крок симуляції, а не виміряний.

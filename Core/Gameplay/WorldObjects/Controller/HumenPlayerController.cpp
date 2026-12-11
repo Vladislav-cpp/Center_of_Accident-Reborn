@@ -15,7 +15,7 @@ HumenPlayerController::~HumenPlayerController() {
 void HumenPlayerController::SetPlayer(std::shared_ptr<StaticObject> Object) {
 	IPlayerController::SetPlayer(Object);
 
-	m_pAttacktimer->Restart( m_pObject->GetPrototpe()->rechargeTime.value());
+	m_pAttacktimer->Restart( *m_pObject.lock()->GetStats()->GetDS(StatType::RechargeTime) );
 }
 
 
@@ -36,7 +36,7 @@ std::unique_ptr<MovementCommand> HumenPlayerController::CreateMoveCommand(const 
 	auto [offsetX, ofsetY] = state.moveOffset;
 
 	comand->SetShift( {offsetX, ofsetY} );
-	comand->SetObject( m_pObject );
+	comand->SetObject( m_pObject.lock() );
 
 	return comand;
 }
@@ -50,7 +50,7 @@ std::unique_ptr<FireCommand> HumenPlayerController::CreateAttackCommand(const In
 	auto comand = std::make_unique<FireCommand>();
 	
 	comand->SetMousePosition( state.mousePosition );
-	comand->SetObject( m_pObject );
+	comand->SetObject( m_pObject.lock() );
 
 	return comand;
 }

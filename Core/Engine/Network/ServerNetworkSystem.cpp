@@ -1,13 +1,12 @@
 #include "ServerNetworkSystem.h"
 #include <unordered_map>
 #include <unordered_set>
-#include "StaticStatsProjectile.h"
+#include "ICharacterStats.h"
 #include "Projectile.h"
 #include "CharacterFactory.h"
 #include "NetworkCommon.h"
 #include "World.h"
 #include "PlayerCharacter.h"
-#include "StaticStatsUfo.h"
 
 bool ServerNetworkSystem::OnClientConnect(std::shared_ptr<net::tcpСonnection<MsgTypes>> client) {
 
@@ -45,7 +44,7 @@ void ServerNetworkSystem::OnMessage(const net::client_ref<MsgTypes>& client_ref,
 		msg >> desc;
 		desc.ID = id;
 		
-		auto pl = CharacterFactory::Instance().CreateHumanPlayer<StaticStatsUfo>(-1);
+		auto pl = CharacterFactory::Instance().CreateMapObject<PlayerCharacter>(GlobalObjectStats[1]);
 		pl->SetID(id);
 
 		m_sWorldState.PlayerRst.insert_or_assign(id, desc);
@@ -100,13 +99,15 @@ void ServerNetworkSystem::OnMessage(const net::client_ref<MsgTypes>& client_ref,
 		desc.ID = projID;
 
 		// Створюємо Projectile на сервері (координати беремо з desc)
-		auto projectile = CharacterFactory::Instance().CreateAIPlayer<
-			StaticStatsProjectile, Projectile>(
-				projID, desc.PlayerPos, desc.MousePos 
-		);
 
+		auto copyStats = GunChuck;
+		copyStats.Stats[StatType::OwnerID] = desc.OwnerID;
+
+		auto projectile = CharacterFactory::Instance().CreateMapObject<Projectile>(copyStats);
+		
+		projectile->Init(desc.PlayerPos, desc.MousePos);
 		projectile->SetID(desc.ID);
-		projectile->SetOwnerID(desc.OwnerID);
+		projectile->SetCoord(desc.PlayerPos);
 
 		m_sWorldState.Projectiles.insert_or_assign(desc.ID, desc);
 
@@ -161,7 +162,7 @@ void ServerNetworkSystem::OnSyncWorldState() {
 	{
 		// Зібрати всі поточні ID
 		std::unordered_set<uint32_t> aliveBots;
-		for( auto& bot : WAIPlayers() ) aliveBots.insert(bot->ID());
+		for( auto& bot : WAIPlayers() ) aliveBots.insert(bot->GetStats()->GetID());
 
 		// Видалити з мапи те, чого немає у aliveBots
 		std::erase_if(m_sWorldState.BotsRst, [&](const auto& pair) {
@@ -174,7 +175,7 @@ void ServerNetworkSystem::OnSyncWorldState() {
 	// ------------------------------------------
 	{
 		std::unordered_set<uint32_t> aliveProjectiles;
-		for( auto& proj : WProjectiles() ) aliveProjectiles.insert( proj->ID() );
+		for( auto& proj : WProjectiles() ) aliveProjectiles.insert( proj->GetStats()->GetID() );
 
 		std::erase_if(m_sWorldState.Projectiles, [&](const auto& pair) {
 			return !aliveProjectiles.contains(pair.first);
@@ -186,9 +187,9 @@ void ServerNetworkSystem::OnSyncWorldState() {
 	for(auto& bot : WAIPlayers()) {
 
 		PlayerDescription desc;
-		desc.ID      = bot->ID();
-		desc.HP      = bot->HP();
-		desc.m_vCoord = bot->Coord();
+		desc.ID      = bot->GetStats()->GetID();
+		desc.HP      = *bot->GetStats()->GetDS(StatType::Health);
+		desc.m_vCoord = bot->GetStats()->GetCoord();
 
 		m_sWorldState.BotsRst.insert_or_assign(desc.ID, desc);
 	}
@@ -201,12 +202,12 @@ void ServerNetworkSystem::OnSyncWorldState() {
 	for(auto& proj : WProjectiles()) {
 
 		ProjectileDescription desc;
-		desc.ID       = proj->ID();
-		desc.OwnerID  = proj->GetOwnerID();
+		desc.ID       = proj->GetStats()->GetID();
+		desc.OwnerID  = *proj->GetStats()->GetDS(StatType::OwnerID);
 		//desc.MousePos = proj->GetMousePos();
 		//desc.PlayerPos = proj->GetOwnerPlayerPos();
-		desc.m_vCoord = proj->Coord();
-		desc.Angle = proj->GetRotate();
+		desc.m_vCoord = proj->GetStats()->GetCoord();
+		desc.Angle = *proj->GetStats()->GetDS(StatType::RotationAngle);
 		//std::cout << desc.Angle << std::endl;
 		//std::cout << desc.ID << std::endl;
 
@@ -233,10 +234,10 @@ void ServerNetworkSystem::OnSyncWorldState() {
 	for(auto& pl : WHumanPlayers()) {
 
 		PlayerDescription desc;
-		desc.ID      = pl->ID();
-		desc.HP      = pl->HP();
+		desc.ID      = pl->GetStats()->GetID();
+		desc.HP      = *pl->GetStats()->GetDS(StatType::Health);
 		//if(pl->HP() == 0) __debugbreak();
-		desc.m_vCoord = pl->Coord();
+		desc.m_vCoord = pl->GetStats()->GetCoord();
 
 		m_sWorldState.PlayerRst.insert_or_assign(desc.ID, desc);
 	}
@@ -248,7 +249,7 @@ std::shared_ptr<PlayerCharacter> ServerNetworkSystem::OnPlayerDataUpdate(int id 
 
 	for( auto& player : WHumanPlayers() ) {
 
-		if(player->ID() == id) {
+		if(player->GetStats()->GetID() == id) {
 			player->SetCoord(itState->second.m_vCoord);
 			return player;
 		}
@@ -260,14 +261,14 @@ std::shared_ptr<PlayerCharacter> ServerNetworkSystem::OnPlayerDataUpdate(int id 
 
 void ServerNetworkSystem::SendResurrectPlayer(std::shared_ptr<PlayerCharacter> pl) {
 	PlayerDescription outdata;
-	outdata.ID = pl->ID();
+	outdata.ID = pl->GetStats()->GetID();
 	outdata.m_vCoord = {100, 100}; //pl->Coord(); TODO шукати доступні координати
-	outdata.HP = pl->HP();
+	outdata.HP = *pl->GetStats()->GetDS(StatType::Health);
 
 	net::message<MsgTypes> msg;
 	//msg.header.id = MsgTypes::Game_ResurrectPlayer;
 	msg << outdata;
 
-	net::tcp_server<MsgTypes>::MessageClient(pl->ID(), msg);
+	net::tcp_server<MsgTypes>::MessageClient(pl->GetStats()->GetID(), msg);
 }
 

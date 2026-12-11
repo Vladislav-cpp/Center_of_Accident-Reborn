@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "IStats.h"
+#include "ICharacterStats.h"
 #include "StaticObject.h"
 #include "utility.h"
 #include "net_all.h"
@@ -130,7 +130,7 @@ void create_missing(Vec& vec, const Map& mp, Factory factory, int ignorID = -1) 
 inline void kill_if_not_in_worldstate(utility::ObjectPool<std::shared_ptr<StaticObject>>& pool,
 					const WorldState& ws, int ignorID = -1){
 	pool.kill_if([&](const auto& obj){
-		uint32_t id = obj->ID();
+		uint32_t id = obj->GetStats()->GetID();
 
 		if(id == ignorID) return false;
 

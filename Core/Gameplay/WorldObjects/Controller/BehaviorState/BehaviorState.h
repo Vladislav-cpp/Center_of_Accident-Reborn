@@ -23,5 +23,3 @@ public: \
 
 DEFINE_BEHAVIOR_STATE(FollowPlayerState)
 DEFINE_BEHAVIOR_STATE(ProjectileBehaviorState)
-
-

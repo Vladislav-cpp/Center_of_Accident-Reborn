@@ -40,7 +40,6 @@ void ClientApplication::Update(float dt) {
 
 	switch(m_mState->mode) {
 		case ApplicationMode::Interface:
-			UpdateInterface(dt);
 			break;
 
 		case ApplicationMode::OnlineGame:

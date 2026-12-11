@@ -32,6 +32,7 @@ public:
 	void UpdateOffline(float dt);
 
 public:
+	// тут обробляєм події від гравця
 	bool HandleEvent(const InputState& state);
 
 private:

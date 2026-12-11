@@ -4,7 +4,6 @@
 #include <vector>
 #include "cute_c2.h"
 #include <SFML/Graphics.hpp>
-#include "IStats.h"
 
 
 namespace utility {
@@ -96,7 +95,7 @@ void DrawDebugCircle( sf::RenderWindow& window, const sf::Sprite& sprite );
 void DrawDebugCapsule(sf::RenderWindow& window, const sf::Sprite& sprite, sf::Color color = sf::Color::Red);
 void DrawDebugRect(sf::RenderWindow& window, const sf::Sprite& sprite);
 // generic version
-void DrawDebug( sf::RenderWindow& window, const sf::Sprite& sprite, const IStaticStatsBase& stat );
+void DrawDebug( sf::RenderWindow& window, const sf::Sprite& sprite, std::string name );
 
 sf::Vector2f ClampToMap(const sf::Vector2f& pos, float viewWidth, float viewHeight, float mapWidth, float mapHeight);
 

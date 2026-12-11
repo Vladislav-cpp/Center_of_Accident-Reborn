@@ -18,5 +18,5 @@ class IPlayerController {
 	virtual std::vector<std::unique_ptr<Command>> GenerateCommands(float dt) = 0;
 
 	protected:
-	std::shared_ptr<StaticObject> m_pObject;
+	std::weak_ptr<StaticObject> m_pObject;
 };

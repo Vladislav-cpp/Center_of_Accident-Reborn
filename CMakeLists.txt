@@ -10,6 +10,13 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 
+# pybind11
+find_package(Python 3.14 EXACT COMPONENTS Interpreter Development.Embed REQUIRED)
+add_subdirectory(
+    "C:/VSProject/SDK/pybind11-3.0.1"
+    "${CMAKE_BINARY_DIR}/pybind11"
+)
+
 # ============================================================
 # Core sources
 # ============================================================
@@ -39,7 +46,6 @@ add_executable(Center_of_Accident
     ${CORE_FILES}
     ${REFLECTION_SOURCES}
 )
-
 
 # ============================================================
 # Visual Studio folder structure
@@ -113,6 +119,8 @@ target_compile_definitions(Center_of_Accident PRIVATE
 
 target_link_libraries(Center_of_Accident PRIVATE
 
+      pybind11::embed
+
     $<$<CONFIG:Debug>:
         C:/VSProject/SDK/SFML-3.0.0/lib/sfml-graphics-s-d.lib
     >
@@ -129,6 +137,11 @@ target_link_libraries(Center_of_Accident PRIVATE
         C:/VSProject/SDK/SFML-3.0.0/lib/sfml-audio-s-d.lib
     >
 )
+
+message(STATUS "Python executable: ${Python_EXECUTABLE}")
+message(STATUS "Python include: ${Python_INCLUDE_DIR}")
+message(STATUS "Python library release: ${Python_LIBRARY_RELEASE}")
+message(STATUS "Python embed found: ${Python_Development.Embed_FOUND}")
 
 
 # ============================================================

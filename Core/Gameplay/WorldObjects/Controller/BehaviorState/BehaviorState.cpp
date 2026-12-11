@@ -4,18 +4,21 @@
 #include "Projectile.h"
 #include "MovementCommand.h"
 #include "FireCommand.h"
-#include "IStats.h"
+#include "ICharacterStats.h"
 #include <tuple>
 
 std::vector<std::unique_ptr<Command>> FollowPlayerState::GenerateCommands(float dt){
     std::vector<std::unique_ptr<Command>> commands;
     if(!pl) return commands;
 
-    dt *= ai->GetPrototpe()->speedMovement.value();
+    auto plStata = pl->GetStats();
+    auto aiStata = pl->GetStats();
 
-    auto [targetX, targetY] = pl->Coord();
+    dt *= *aiStata->GetDS(StatType::MovementSpeed);
+
+    const auto [targetX, targetY] = plStata->GetCoord();
 //    std::cout << targetX << " " << targetY << "\n";
-    auto [oldMyX, oldMyY] = ai->Coord();
+    auto [oldMyX, oldMyY] = aiStata->GetCoord();
     float distance = std::sqrt(std::pow(targetX - oldMyX, 2) + std::pow(targetY - oldMyY, 2));
 
     if(distance < 5) return commands;
@@ -34,7 +37,9 @@ std::vector<std::unique_ptr<Command>> FollowPlayerState::GenerateCommands(float 
 std::vector<std::unique_ptr<Command>> ProjectileBehaviorState::GenerateCommands(float dt) {
     auto projectile = std::dynamic_pointer_cast<Projectile>(ai);
 
-    dt *= ai->GetPrototpe()->speedMovement.value();
+    auto aiStata = pl->GetStats();
+
+    dt *= *aiStata->GetDS(StatType::MovementSpeed);
 
     auto [oldPosX, oldPosY] =  projectile->m_vStartCoord;
 	

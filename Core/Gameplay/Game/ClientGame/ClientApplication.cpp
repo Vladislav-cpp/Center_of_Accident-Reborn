@@ -67,13 +67,9 @@ void ClientApplication::Run() {
 
 	while( m_mWindow->isOpen() ) {
 
-		TimeSys().Tick();
-
-		// TODO add net
+		const float dt = TimeSys().Tick();
 
 		m_mNetwork->Update();
-
-		const float dt = TimeSys().DeltaTime();
 
 		ProcessEvents();
 
@@ -81,7 +77,6 @@ void ClientApplication::Run() {
 
 		Draw(dt);
 		
-
 		//TODO we need can be left and need have limit FPS
 	}
 }
@@ -89,17 +84,6 @@ void ClientApplication::Run() {
 void ClientApplication::ProcessEvents() {
 
 	while( auto event = m_mWindow->pollEvent() ) {
-		if (const auto* released = event->getIf<sf::Event::MouseButtonReleased>()) {
-			const sf::Vector2f world = m_mWindow->mapPixelToCoords(released->position);
-			auto mousePos = sf::Mouse::getPosition(*m_mWindow);
-
-			//std::cerr << "[Loop] Released from pollEvent"
-			//		  << " button=" << static_cast<int>(released->button)
-			//		  << " pixel=(" << released->position.x << ", " << released->position.y << ")"
-			//		  << " world=(" << world.x << ", " << world.y << ")"
-			//		  << " mousePos=(" << mousePos.x << ", " << mousePos.y << ")\n";
-		
-		}
 
 		// перевірка на закриття вікна
 		if( event->is<sf::Event::Closed>() ) {
@@ -143,10 +127,6 @@ void ClientApplication::Draw(float dt) {
 	}
 
 	m_mWindow->display();
-}
-
-void ClientApplication::UpdateInterface(float dt) {
-
 }
 
 void ClientApplication::UpdateOnlineGame(float dt) {

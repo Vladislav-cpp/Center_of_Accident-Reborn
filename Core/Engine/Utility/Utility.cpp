@@ -136,11 +136,11 @@ void DrawDebugRect(sf::RenderWindow& window, const sf::Sprite& sprite) {
     window.draw(rect);
 }
 
-void DrawDebug( sf::RenderWindow& window, const sf::Sprite& sprite, const IStaticStatsBase& stat ) {
+void DrawDebug( sf::RenderWindow& window, const sf::Sprite& sprite, std::string name ) {
 
-	if(stat.objectName == "Ufo") DrawDebugCircle(window, sprite);
-	else if(stat.objectName == "Chuck") DrawDebugCapsule(window, sprite);
-	else if(stat.objectName == "Dust") DrawDebugRect(window, sprite);
+	if(name == "Ufo") DrawDebugCircle(window, sprite);
+	else if(name == "Chuck") DrawDebugCapsule(window, sprite);
+	else if(name == "Dust") DrawDebugRect(window, sprite);
 	else  {
 		std::cout << "DrawDebug empty";
 		__debugbreak();

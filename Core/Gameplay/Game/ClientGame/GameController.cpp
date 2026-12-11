@@ -6,25 +6,27 @@
 #include "GameState.h"
 
 #include "CharacterFactory.h"
-#include "StaticStatsUfo.h"
+#include "ICharacterStats.h"
 #include "HumenPlayerController.h"
 #include "ActionHandler.h"
 #include "World.h"
 #include "InputState.h"
 #include "SoundManager.h"
+#include "AICharacter.h"
+#include "Projectile.h"
 
 
 void GameController::InitializeOnline(uint32_t myID) {
 
 	// create local player
-	m_mState.m_xPlayer = CharacterFactory::Instance().CreateHumanPlayer<StaticStatsUfo>();
+	m_mState.m_xPlayer = CharacterFactory::Instance().CreateMapObject<PlayerCharacter>(GlobalObjectStats[1]);
 	m_mState.m_xPlayer->SetID(myID);
 	m_mState.m_xPlayer->SetCoord( {100, 100} ); // координати брати з нетворку з серваку
 }
 
 void GameController::InitializeOffline() {
 	// create local player
-	m_mState.m_xPlayer = CharacterFactory::Instance().CreateHumanPlayer<StaticStatsUfo>();
+	m_mState.m_xPlayer = CharacterFactory::Instance().CreateMapObject<PlayerCharacter>(GlobalObjectStats[1]);
 	
 	m_mState.m_xPlayer->SetCoord( {100, 100} );
 
@@ -109,6 +111,7 @@ void GameController::UpdateOffline(float dt) {
 
 	m_mWorldSimulation->Update( std::move( allCommands ) );
 }
+
 
 bool GameController::HandleEvent(const InputState& state) {
 	//if( !m_mCommand.empty() ) return false;
