@@ -16,9 +16,8 @@ class UIButton;
 
 class UIButtonContext {
 public:
-    explicit UIButtonContext(UIButton* element, sf::RenderWindow* window)
+    explicit UIButtonContext(UIButton* element)
         : m_element(element),
-          m_window(window),
           m_state(nullptr) {}
 
     bool HandleEvent(const sf::Event& event);
@@ -34,7 +33,6 @@ public:
 private:
 	bool hasEvent = false;
     UIButton* m_element;
-    sf::RenderWindow* m_window;
 
 	std::string m_StateTextureFile;
 

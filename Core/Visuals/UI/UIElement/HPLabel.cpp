@@ -58,7 +58,7 @@ void HPLabel::UpdateProperties() {
 }
 
 void HPLabel::Draw(sf::RenderWindow& app, float time) {
-    UpdateProperties();
+    //UpdateProperties();
 
     // Малюємо HP
     app.draw(m_BackgroundBar);

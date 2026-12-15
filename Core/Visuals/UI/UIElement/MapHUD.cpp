@@ -2,6 +2,7 @@
 #include "PlayerCharacter.h"
 #include "Config.h"
 #include "utility.h"
+#include "ObjectStats.h"
 #include <iostream>
 #include <cassert>
 
@@ -51,7 +52,8 @@ void MapHUD::Update() {
 	textСoin.setPosition( clampedPos + offset + sf::Vector2f(50.f, 2.f) );
 
 	// оновлення значень
-	textLife.setString( "HP: " + std::to_string( player->HP() ));
+	auto hp = *player->GetStats()->GetDS( StatType::Health);
+	textLife.setString( "HP: " + std::to_string( hp ));
 	textСoin.setString( "Coins: " + std::to_string(/*player->GetCoins()*/ 10 ));
 
 	// UI елементи

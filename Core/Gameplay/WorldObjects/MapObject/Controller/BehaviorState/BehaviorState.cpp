@@ -12,7 +12,7 @@ std::vector<std::unique_ptr<Command>> FollowPlayerState::GenerateCommands(float 
     if(!pl) return commands;
 
     auto plStata = pl->GetStats();
-    auto aiStata = pl->GetStats();
+    auto aiStata = ai->GetStats();
 
     dt *= *aiStata->GetDS(StatType::MovementSpeed);
 
@@ -37,9 +37,9 @@ std::vector<std::unique_ptr<Command>> FollowPlayerState::GenerateCommands(float 
 std::vector<std::unique_ptr<Command>> ProjectileBehaviorState::GenerateCommands(float dt) {
     auto projectile = std::dynamic_pointer_cast<Projectile>(ai);
 
-    auto aiStata = pl->GetStats();
+    auto aiStata = ai->GetStats();
 
-    dt *= *aiStata->GetDS(StatType::MovementSpeed);
+    dt *= *aiStata->GetDS(StatType::ProjectileSpeed);
 
     auto [oldPosX, oldPosY] =  projectile->m_vStartCoord;
 	

@@ -2,13 +2,14 @@
 
 #include "GameController.h"
 #include "ClientNetworkSystem.h"
-#include "Render.h"
+#include "Window.h"
 #include "ScreenManager.h"
 #include "Config.h"
 #include "TimeSystem.h"
 #include "EventBus.h"
 #include "GameState.h"
 #include "ActionHandler.h"
+#include "World.h"
 
 ClientApplication::ClientApplication() {
 	Initialize();
@@ -21,11 +22,11 @@ ClientApplication::~ClientApplication() {
 	delete m_mState;
 	delete m_mModelEvents;
 	delete m_mWindow;
-	delete m_mRender;
+	delete m_mRenderWindow;
 }
 
 void ClientApplication::Initialize() {
-	m_mWindow = new sf::RenderWindow(
+	m_mRenderWindow = new sf::RenderWindow(
 		//sf::VideoMode({1000, 563}),
 		//sf::VideoMode({1600, 1200}),
 		sf::VideoMode({1920, 1200}),
@@ -36,15 +37,15 @@ void ClientApplication::Initialize() {
 	
 
 
-	ActionHandler::Instance().SetWindow(m_mWindow);
+	ActionHandler::Instance().SetWindow(m_mRenderWindow);
 
-	m_mModelEvents	= new EventBus();
-	m_mRender		= new Render(*m_mWindow);
-	m_mState		= new GameState();
-	m_mState->m_xNetData = std::make_shared<NetData>();
-	m_mNetwork		= new ClientNetworkSystem(	*m_mModelEvents );
-	m_mScreens		= new ScreenManager(		m_mWindow, *m_mModelEvents );
-	m_mGame			= new GameController(		*m_mState,  *m_mModelEvents, *m_mNetwork );
+	m_mModelEvents			= new EventBus();
+	m_mWindow				= new Window(*m_mRenderWindow);
+	m_mState				= new GameState();
+	m_mState->m_xNetData	= std::make_shared<NetData>();
+	m_mNetwork				= new ClientNetworkSystem(	*m_mModelEvents );
+	m_mScreens				= new ScreenManager(		*m_mWindow, *m_mModelEvents );
+	m_mGame					= new GameController(		*m_mState, *m_mModelEvents, *m_mNetwork );
 
 
 	CFG().windowWidth = 1000;
@@ -65,7 +66,7 @@ void ClientApplication::Run() {
 		60000
 	);
 
-	while( m_mWindow->isOpen() ) {
+	while( m_mRenderWindow->isOpen() ) {
 
 		const float dt = TimeSys().Tick();
 
@@ -83,12 +84,12 @@ void ClientApplication::Run() {
 
 void ClientApplication::ProcessEvents() {
 
-	while( auto event = m_mWindow->pollEvent() ) {
+	while( auto event = m_mRenderWindow->pollEvent() ) {
 
 		// перевірка на закриття вікна
 		if( event->is<sf::Event::Closed>() ) {
 
-			m_mWindow->close(); //TODO тут треба закрити всі підсистеми, а не тільки вікно і закрити процес 
+			m_mRenderWindow->close(); //TODO тут треба закрити всі підсистеми, а не тільки вікно і закрити процес 
 			//TODO add save game state or ask user if he want save game state
 
 			break;
@@ -117,16 +118,19 @@ void ClientApplication::ProcessEvents() {
 }
 
 void ClientApplication::Draw(float dt) {
-	m_mWindow->clear();
+	m_mRenderWindow->clear();
 
-
-	m_mScreens->Draw(dt);
+	m_mScreens->Draw(*m_mRenderWindow, dt);
 
 	if(m_mState->mode == ApplicationMode::OnlineGame || m_mState->mode == ApplicationMode::OfflineGame) {
-		m_mRender->DrawWorld(dt, true);
+		for(const auto& ob : WAllObjects()) {
+			ob->GetObjectUI()->Draw(*m_mRenderWindow, dt);
+
+			utility::DrawDebug( *m_mRenderWindow, ob->GetObjectUI()->GetUI(UIType::Body)->GetSprite(), ob->GetStats()->GetName() );
+		}
 	}
 
-	m_mWindow->display();
+	m_mRenderWindow->display();
 }
 
 void ClientApplication::UpdateOnlineGame(float dt) {

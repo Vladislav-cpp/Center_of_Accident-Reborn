@@ -11,7 +11,7 @@
 class ObjectStats {
 public:
     ObjectStats() = default;
-    ObjectStats(TStats& stats) { SetStats(stats); }
+    ObjectStats(const TStats& stats) { SetStats(stats); }
 
 
     bool Apply(const StatModifier& c) {
@@ -65,6 +65,10 @@ public:
         return &(it->second);
     }
 
+	const bool HasStat(StatType id) const {
+		return m_DSstats.find(id)!=m_DSstats.end();
+	}
+
 	const TStats& GetNestedStats(const std::string& name) const {
 		auto it = nestedStats.find(name);
 
@@ -76,7 +80,7 @@ public:
 		return it->second;
 	}
 
-	void SetStats(TStats& stats, sf::Vector2f pos = sf::Vector2f(0, 0)) {
+	void SetStats(const TStats& stats, sf::Vector2f pos = sf::Vector2f(0, 0)) {
 		m_SSstats   = stats.Stats;
 		m_DSstats   = stats.Stats;
 		nestedStats = stats.additionalStats;
@@ -99,6 +103,10 @@ public:
 
     int32_t GetID() const {
         return id;
+    }
+
+    std::string GetName() const {
+        return name;
     }
 
     void SetCoord( sf::Vector2f coord) {

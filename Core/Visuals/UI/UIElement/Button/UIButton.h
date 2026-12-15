@@ -9,15 +9,17 @@
 #include <memory>
 #include <functional>
 
+class Window;
+
 class UIButton : public UIElement {
 	REFLECTION_FRIEND;
 public:
-	UIButton() : m_state(std::make_unique<UIButtonContext>(this)) {};
+	UIButton(Window& window) : m_state(std::make_unique<UIButtonContext>(this)), m_window(window) {};
 	virtual ~UIButton() {};
 
-	UIButton(const UIButton& other) : m_state(std::make_unique<UIButtonContext>(this)) {}
+	UIButton(const UIButton& other) : m_state(std::make_unique<UIButtonContext>(this)), m_window(other.m_window) {}
 
-	virtual UIElement* Clone() const override {
+	virtual UIButton* Clone() const {
 		return new UIButton(*this);
 	}
 
@@ -38,12 +40,16 @@ public:
     }
 
 public:
-	void Click() {/* if(m_onClick) m_onClick();*/ }
+	void Click() { if(m_onClick) m_onClick(); }
+
 public:
+
 	void SetOnClick(std::function<void()> callback) {
 		m_onClick = std::move(callback);
 	}
 
+public:
+	Window& m_window;
 private:
 	std::unique_ptr<UIButtonContext> m_state;
 
@@ -51,4 +57,5 @@ private:
 	std::function<void()> m_onClick;
 
     std::unordered_map<std::type_index, StatesData> m_sStates;
+
 };

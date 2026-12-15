@@ -30,7 +30,7 @@ enum class UIType {
 #define SCREEN_SUB_TYPE_LIST(X) \
     X( None )                   \
     X( MainMenu )               \
-    X( GameScreen )             \
+    X( BattleScreen )             \
     X( GlobalOverlay )          
 
 

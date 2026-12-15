@@ -29,12 +29,16 @@ class StaticObject : public std::enable_shared_from_this<StaticObject> {
 
 	public:
 	virtual void SetCoord(sf::Vector2f coord);
+	virtual sf::Vector2f Coord() const;
 	virtual void SetID(int32_t ID);
-	virtual const ObjectStats* GetStats() { return m_pStats.get(); }
+	virtual int32_t ID();
+	virtual ObjectStats* const GetStats() const { return m_pStats.get(); }
 
 	public:
 	void SetController(std::unique_ptr<IPlayerController> controller);
 	std::unique_ptr<IPlayerController>& GetController() { return m_pController; };
+
+	const IObjectUI* GetObjectUI() const { return m_pUI.get(); }
 
 	protected:
 	std::unique_ptr<IPlayerController> m_pController;

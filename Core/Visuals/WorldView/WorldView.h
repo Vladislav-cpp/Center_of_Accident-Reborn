@@ -5,9 +5,14 @@
 class ObjectStats;
 
 class IWorldView : public UIElement {
+	REFLECTION_FRIEND;
 public:
 	IWorldView() = default;
 	virtual ~IWorldView() = default;
+
+	virtual IWorldView* Clone() const {
+		return new IWorldView(*this);
+	}
 
 	virtual void SetInfo(const ObjectStats* stats) {
 		m_pStats = stats;

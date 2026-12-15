@@ -2,6 +2,7 @@
 #include "CharacterFactory.h"
 #include "Config.h"
 #include "ICharacterStats.h"
+#include "AICharacter.h"
 #include "World.h"
 
 #include <cmath>
@@ -35,7 +36,7 @@ void AIManager::Update(float dt, bool bExecuteCommands) {
 void AIManager::SpawnBotAt(SpawnPoint& point) {
 	++point.m_iSpawned;
 
-	auto bot = CharacterFactory::Instance().CreateAIPlayer<StaticStatsDust>();
+	auto bot = CharacterFactory::Instance().CreateMapObject<AICharacter>(GlobalObjectStats[0]);
 	bot->SetCoord(point.m_vPos);
 	bot->SetID( ++specialID );
 

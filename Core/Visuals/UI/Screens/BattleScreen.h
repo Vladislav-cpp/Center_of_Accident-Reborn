@@ -5,15 +5,16 @@
 class MapHUD;
 class EventBus;
 class PlayerCharacter;
+class Window;
 
-class GameScreen : public Screen {
+class BattleScreen : public Screen {
 	public:
-	GameScreen(std::shared_ptr<EventBus> m_mUIEvents);
-	~GameScreen();
+	BattleScreen(Window& window, std::shared_ptr<EventBus> m_mUIEvents);
+	~BattleScreen();
 
 	virtual bool HandleEvent(const sf::Event& e) override;
 	virtual void Update(float dt) override;
-	virtual void Draw(float dt) override;
+	virtual void Draw(sf::RenderWindow&	renderWindow, float dt) override;
 
 	virtual void OnOpen() override {};
 	virtual void OnClose() override {};

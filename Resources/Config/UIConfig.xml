@@ -1,5 +1,5 @@
 <UI>
-    <UIElement
+    <IWorldView
 		NodeName="Ufo_1"
         m_sBaseTextureFile="Resources/images/ufo.png"
 		m_fAnimationSpeed=25
@@ -12,7 +12,7 @@
 		m_xType="Main"
     />
 
-	<UIElement
+	<IWorldView
 		NodeName="Dust_1"
 		m_sBaseTextureFile="Resources/images/Ufos.png"
 		m_fAnimationSpeed=10
@@ -24,7 +24,7 @@
 		m_xType="Main"
 	/>
 
-	<UIElement
+	<IWorldView
 		NodeName="Chuck_1"
 		m_sBaseTextureFile="Resources/images/Projectiles/11.png"
 		m_fAnimationSpeed=0.0
@@ -37,7 +37,7 @@
 		m_xType="Main"
 	/>
 	
-	<UIElement
+	<IWorldView
 		NodeName="shield3"
 		m_sBaseTextureFile="Resources/images/shield3.png"
 		m_fAnimationSpeed=4

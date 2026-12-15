@@ -6,19 +6,20 @@
 #include <EventBus.h>
 #include <SFML/Graphics.hpp>
 
-#include "GameScreen.h"
+#include "BattleScreen.h"
 #include "MainMenuScreen.h"
 #include "GlobalOverlay.h"
 #include "Config.h"
 #include "ClientEvents.h"	
 
+class Window;
 
 class ScreenManager {
 public:
-	ScreenManager(sf::RenderWindow* window,  EventBus& events ) : m_mWindow(window), m_mModelEvents(events) {}
+	ScreenManager( Window& window, EventBus& events ) : m_mWindow(window), m_mModelEvents(events) {}
 
 public:
-	void Draw(float dt);
+	void Draw(sf::RenderWindow& renderWindow, float dt);
 	bool HandleEvent(const sf::Event& e);
 
 private:
@@ -47,8 +48,7 @@ private:
 	void SubscribeToEvents();
 
 private:
-
-	sf::RenderWindow*	m_mWindow			= nullptr;
+	Window& m_mWindow;
 };
 
 

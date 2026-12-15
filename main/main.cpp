@@ -44,6 +44,7 @@ int main() {
     //std::cout << "Collision: " << result << std::endl;
 
     UIElement::technical_work();
+    IWorldView::technical_work();
     Config::technical_work();
 
     reflection::register_type<sf::Vector2f>({}, {}, {});
@@ -104,3 +105,7 @@ int main() {
 // Placement new
 // короче в StaticObject розділити основного чарактера і його візуал зробити поінтер на якийсь UI а потом вже цей UI накручувать в CharacterFactory
 // зробить щоб UIElement міг би мати свій власний ObjectStats і щоб він міг би підписуватись на зміни HP і таке інше
+// дадоти в рендер 2 масиви один для UI а другий для всього іншого, і щоб UI малювався поверх всього
+// кнопкі не перезавантажувати і створити відразу всі і міняти видимість
+// case(MsgTypes::S2C_AddProjectile): там init треба додати всюди
+// для куль зробити окреме видалення по пробивній силі

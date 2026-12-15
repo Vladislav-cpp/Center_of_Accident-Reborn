@@ -10,6 +10,7 @@ void FireCommand::Execute() {
 	auto& NestedStats = player->GetStats()->GetNestedStats("Chuck");
 
 	auto ch = CharacterFactory::Instance().CreateMapObject<Projectile>(NestedStats);
+	ch->Init(player->GetStats()->GetCoord(), m_vMousePosition);
 }
 
 void FireCommand::SetMousePosition(sf::Vector2f position) {

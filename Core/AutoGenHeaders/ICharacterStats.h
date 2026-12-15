@@ -34,9 +34,7 @@ struct TStats {
 
 
 //TODO : потім це перенести в дб
-
-
-	// default stats for all objects
+// default stats for all objects
 
 const TStats GunChuck {
 	.objectName = "Chuck",
@@ -50,6 +48,9 @@ const TStats GunChuck {
 		{ StatType::OwnerID,            -1.f },
 		{ StatType::RotationAngle,      0 },
 	},
+	.m_vBehaviorState = { TypeId<ProjectileBehaviorState>() },
+	.ControllerID = TypeId<AIPlayerController>(),
+    .haveHPbar = false,
 };
 
 const TStats GlobalObjectStats[] = {

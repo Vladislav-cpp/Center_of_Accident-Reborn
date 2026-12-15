@@ -1,4 +1,4 @@
-#include "GameScreen.h"
+#include "BattleScreen.h"
 #include "MapHUD.h"
 #include "Config.h"
 #include "PlayerCharacter.h"
@@ -8,9 +8,9 @@
 static const std::string m_sMusic = "Resources/sound and music/background music.ogg";
 
 
-GameScreen::GameScreen(std::shared_ptr<EventBus> m_mUIEvents) : Screen(m_mUIEvents) {
+BattleScreen::BattleScreen(Window& window, std::shared_ptr<EventBus> m_mUIEvents) : Screen(window, m_mUIEvents) {
 
-	m_xSubType = ScreenSubType::GameScreen;
+	m_xSubType = ScreenSubType::BattleScreen;
 
 	SetData("Resources/images/background.png", {0, 0},{ CFG().mapWidth , CFG().mapHeight }, 0, 0 );
 
@@ -27,17 +27,17 @@ GameScreen::GameScreen(std::shared_ptr<EventBus> m_mUIEvents) : Screen(m_mUIEven
 
 }
 
-GameScreen::~GameScreen() {
+BattleScreen::~BattleScreen() {
 	delete m_pHUD;
 }
 
-bool GameScreen::HandleEvent(const sf::Event& e) {
+bool BattleScreen::HandleEvent(const sf::Event& e) {
 	// натискання клавіш, пауза, відкриття меню і т.д.
 	// приклад: якщо Escape → m_Screens.Push(std::make_unique<PauseScreen>(m_Window, m_Screens));
 	return false;
 }
 
-void GameScreen::Update(float dt) {
+void BattleScreen::Update(float dt) {
 	if (!m_mView || !player) return;
 
 	const float deadZoneRadius = 100.f; // radius of the "imaginary circle" in pixels (move to CFG() if you like)
@@ -62,11 +62,13 @@ void GameScreen::Update(float dt) {
 	                                CFG().mapWidth, CFG().mapHeight);
 
 	m_mView->setCenter(camCenter);
-	m_xWindow->setView(*m_mView);
+	//m_xWindow->setView(*m_mView); TODO
 }
 
-void GameScreen::Draw(float dt) {
+void BattleScreen::Draw(sf::RenderWindow& renderWindow, float dt) {
 	Update(dt);
 
-	if( m_pHUD ) m_pHUD->Draw(*m_xWindow, dt);
+	if( m_pHUD ) m_pHUD->Draw(renderWindow, dt);
+
+	Screen::Draw(renderWindow, dt);
 }

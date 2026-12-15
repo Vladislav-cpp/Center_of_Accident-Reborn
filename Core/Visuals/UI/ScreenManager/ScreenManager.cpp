@@ -15,10 +15,10 @@ bool ScreenManager::HandleEvent(const sf::Event& e) {
 	return false;
 }
 
-void ScreenManager::Draw(float dt) {
+void ScreenManager::Draw(sf::RenderWindow& renderWindow, float dt) {
 
 	for( auto* screen:OpenScreens() ) {
-		screen->Draw(dt);
+		screen->Draw(renderWindow, dt);
 	}
 }
 

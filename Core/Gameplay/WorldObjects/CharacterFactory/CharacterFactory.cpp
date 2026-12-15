@@ -3,6 +3,7 @@
 
 #include "World.h"
 #include "ObjectStats.h"
+#include "WorldView.h"
 
 std::shared_ptr<IBehaviorState> CreateBehaviorById(uint64_t id) {
 	if(id==TypeId<FollowPlayerState>()) return std::make_shared<FollowPlayerState>();
@@ -35,15 +36,18 @@ std::unique_ptr<IPlayerController> MakeControllerById(uint64_t id, const std::ve
 	return nullptr;
 }
 
-UIElement* GetUIElementByName(const std::string& name) {
+IWorldView* GetWorldViewByName(const std::string& name) {
 	auto RFobjects = reflection::Ref.m_xUI_Objects;
 
 	auto it = std::find_if(RFobjects.begin(), RFobjects.end(),
 		[&](const auto& p) { return p.second == name; });
 
 	if(it!=RFobjects.end()) {
-		if(UIElement* uiElem = reinterpret_cast<UIElement*>(it->first)) return uiElem;
-		else std::cerr<<"Reflection error: object is not a UIElement!\n";
+		if(IWorldView* uiElem = reinterpret_cast<IWorldView*>(it->first); uiElem) {
+			return uiElem;
+		} else{
+			std::cerr<<"Reflection error: object is not a UIElement!\n";
+		}
 	}
 	return nullptr;
 }
@@ -54,9 +58,11 @@ std::shared_ptr<StaticObject> CharacterFactory::DoCreateMapObject(std::shared_pt
 	object->AddStats(std::move(objectStats));
 	
 
-	std::unique_ptr<IObjectUI> objectUI = std::make_unique<IObjectUI>(stats,object->GetStats());
+	std::unique_ptr<IObjectUI> objectUI = std::make_unique<IObjectUI>(object->GetStats());
 
-	if( auto* uiElem = GetUIElementByName(stats.UI_Protorype); uiElem ) objectUI->AddUI( uiElem->GetType(), uiElem->Clone() );
+	if( auto* uiElem = GetWorldViewByName(stats.UI_Protorype); uiElem ) {
+		objectUI->AddUI( UIType::Body, uiElem->Clone() );
+	}
 
 	if( stats.haveHPbar ) objectUI->AddHPLabel();
 

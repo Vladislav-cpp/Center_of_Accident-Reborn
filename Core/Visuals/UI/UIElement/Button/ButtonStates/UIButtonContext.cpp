@@ -1,12 +1,15 @@
 #include "UIButton.h"
 #include "ActionHandler.h"
+#include "Window.h"
 
 #include <SFML/System/Vector2.hpp>
 
 bool UIButtonContext::HandleEvent(const sf::Event& event) {
+    if( !m_state.get() ) UpdateState();
+    
     hasEvent = true;
 
-    const bool isMouseInside = m_element->Contains( sf::Mouse::getPosition(*m_window) );
+    const bool isMouseInside = m_element->Contains( m_element->m_window.GetMousePosition() );
 
     if(!isMouseInside) { // TODO кароче тут ващє не понятно а якщо сюда не прийде івент то в нас залишится попередній стан треба якось скмдати його
         if( dynamic_cast<DefaultState*>(m_state.get()) ) return false;

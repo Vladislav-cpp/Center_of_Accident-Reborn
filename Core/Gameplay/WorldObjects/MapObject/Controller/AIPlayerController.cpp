@@ -11,7 +11,9 @@ std::vector<std::unique_ptr<Command>> AIPlayerController::GenerateCommands(float
 		behavior->ai = std::dynamic_pointer_cast<AICharacter>(m_pObject.lock());
 		behavior->pl = player;
 
-		for( auto& comand : behavior->GenerateCommands(dt) ) commands.push_back( std::move(comand) );
+		for( auto& comand : behavior->GenerateCommands(dt) ) {
+			commands.push_back( std::move(comand) );
+		}
 	}
  
 	return commands;

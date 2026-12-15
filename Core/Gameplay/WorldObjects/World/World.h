@@ -1,6 +1,7 @@
 #pragma once
 #include "Utility.h"
 #include "ImplSingleton.h"
+#include "Command.h"
 
 class PlayerCharacter;
 class AICharacter;

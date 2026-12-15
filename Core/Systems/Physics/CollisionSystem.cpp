@@ -15,7 +15,7 @@ void CollisionSystem::UpdateCollisions() {
     std::vector<PlayerCollision> allPlayers;
 
     for(auto& p : WHumanPlayers()) {
-        sf::Sprite& spr = p->GetUI()->GetSprite();
+        sf::Sprite& spr = p->GetObjectUI()->GetUI(UIType::Body)->GetSprite();
         c2Circle col = utility::GetCircle(spr);
         allPlayers.push_back({ p, col });
     }
@@ -29,7 +29,7 @@ void CollisionSystem::UpdateCollisions() {
     std::vector<EnemyCollision> allEnemies;
 
     for (auto& e : WAIPlayers()) {
-        sf::Sprite& spr = e->GetUI()->GetSprite();
+        sf::Sprite& spr = e->GetObjectUI()->GetUI(UIType::Body)->GetSprite();
         c2AABB col = utility::GetAABB(spr);
         allEnemies.push_back({ e, col });
     }
@@ -62,12 +62,12 @@ void CollisionSystem::UpdateCollisions() {
 
     // ---- 5. Projectile → Player collision ----
     for (auto& proj : WProjectiles()) {
-        sf::Sprite& spr = proj->GetUI()->GetSprite();
+        sf::Sprite& spr = proj->GetObjectUI()->GetUI(UIType::Body)->GetSprite();
         c2Capsule projCapsule = utility::GetCapsule(spr);
 
         // Player
         for(auto& pc : allPlayers) {
-            if( proj->GetOwnerID() == pc.player->ID() ) continue;
+            if( *proj->GetStats()->GetDS(StatType::OwnerID) == pc.player->ID() ) continue;
 
             if( c2Collided(&projCapsule, nullptr, C2_TYPE_CAPSULE,
                            &pc.circle  , nullptr, C2_TYPE_CIRCLE)) {
@@ -78,7 +78,7 @@ void CollisionSystem::UpdateCollisions() {
 
         // Enemy
         for(auto& ec : allEnemies) {
-            if(proj->GetOwnerID() == ec.enemy->ID()) continue;
+            if( *proj->GetStats()->GetDS(StatType::OwnerID) == ec.enemy->ID()) continue;
 
             if( c2Collided(&projCapsule, nullptr, C2_TYPE_CAPSULE,
                            &ec.aabb , nullptr, C2_TYPE_AABB) ) {

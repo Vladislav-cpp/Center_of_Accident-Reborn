@@ -44,7 +44,7 @@ class Projectile : public AICharacter {
 	void OnHit() { 
 		m_pStats->Apply( 
 			{
-				.stat = StatType::Health,
+				.stat = StatType::PiercingPower,
 				.type = ModifierType::Set,
 				.value = 0
 			}

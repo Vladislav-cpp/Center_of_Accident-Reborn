@@ -11,6 +11,8 @@ enum class StatType {
     MovementSpeed,
 
     // Projectile
+//ProjectileStartPos,
+//ProjectileDirectionalPos,
     PiercingPower,
     ProjectileDamage,
     ProjectileSpeed,
@@ -45,7 +47,7 @@ struct BuffDefinition {
     std::vector<StatModifier> modifiers;
 };
 
-BuffDefinition speedBuff {
+inline BuffDefinition speedBuff {
     .id = "speed_boost",
     .name = "Speed Boost",
     .description = "Increases movement speed",

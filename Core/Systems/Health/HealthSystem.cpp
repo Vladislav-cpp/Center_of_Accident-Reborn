@@ -18,7 +18,7 @@ void HealthSystem::Update(ServerNetworkSystem* network) {
 }
 
 void HealthSystem::ProcessDestroy() {
-	auto IsZeroHP = [](const auto& ob){ return ob->HP() == 0; };
+	auto IsZeroHP = [](const auto& ob){ return ob->GetStats()->GetDS(StatType::Health) == 0; };
 
 	WAIPlayers().kill_if(IsZeroHP);
 	WProjectiles().kill_if(IsZeroHP);
@@ -27,7 +27,7 @@ void HealthSystem::ProcessDestroy() {
 		auto dOb = std::dynamic_pointer_cast<DestructibleObject>(ob);
 		auto pl = std::dynamic_pointer_cast<PlayerCharacter>(ob);
 
-		return pl == nullptr && dOb != nullptr && dOb->HP() == 0;
+		return pl == nullptr && dOb != nullptr && dOb->GetStats()->GetDS(StatType::Health) == 0;
 	});
 }
 
@@ -36,16 +36,16 @@ void HealthSystem::ProcessResurrectPlayer(ServerNetworkSystem* network) {
 
         int id = pl->ID();
 
-		if( pl->HP() == 0 ) {
+		if( pl->GetStats()->GetDS(StatType::Health) == 0 ) {
 
 			pl->SetCoord( FindSafeSpawnPoint() );
-            pl->SetHP(100);
+//            pl->GetStats()->Apply({ .stat = StatType::Health, .type = ModifierType::Set, .value = 100 });
 
 			GameTimer t(ImmunityDuration);
 
 			m_vImmunityDurations[id] = t;
 
-            pl->ChangeUIState(UIType::Shield, UIState::Visible);
+//            pl->ChangeUIState(UIType::Shield, UIState::Visible);
 
             network->SendResurrectPlayer(pl);
 
@@ -53,7 +53,7 @@ void HealthSystem::ProcessResurrectPlayer(ServerNetworkSystem* network) {
 
             m_vImmunityDurations.erase(id);
 
-            pl->ChangeUIState(UIType::Shield, UIState::Hidden);
+//            pl->ChangeUIState(UIType::Shield, UIState::Hidden);
             //network->SendEndInvulnerablePlayer(pl);
 		}
 	}

@@ -5,18 +5,19 @@
 #include "HoveredState.h"
 #include "PressedState.h"
 #include "DefaultState.h"
+#include "Window.h"
 #include "PressedReleasedState.h"
 
 #include <SFML/System/Vector2.hpp>
 
 static const std::string m_sMusicMenu = "Resources/sound and music/music for the menu.ogg";
 
-MainMenuScreen::MainMenuScreen(std::shared_ptr<EventBus> m_mUIEvents) 
-							: m_xCursor(sf::Cursor::Type::Arrow) {
+MainMenuScreen::MainMenuScreen(Window& window, std::shared_ptr<EventBus> UIEvents) 
+							: Screen(window, UIEvents), m_xCursor(sf::Cursor::Type::Arrow) {
 
-	m_uStartOffline		= new UIButton();
-	m_uStartOnline		= new UIButton();
-	m_uOption			= new UIButton();
+	m_uStartOffline		= new UIButton(window);
+	m_uStartOnline		= new UIButton(window);
+	m_uOption			= new UIButton(window);
 
 	m_uStartOffline->SetOnClick([this]() {
 		OnStartOffline();
@@ -77,10 +78,10 @@ MainMenuScreen::MainMenuScreen(std::shared_ptr<EventBus> m_mUIEvents)
 	//SoundMg().PlayMusic( m_sMusicMenu, true, 70.f );
 
 	// --- CURSOR ---
-	m_xWindow->setMouseCursor(m_xCursor);
+	m_mWindow.SetCursor(m_xCursor);
 
 	// --- VIEW ---
-	auto size = m_xWindow->getSize();
+	auto size = m_mWindow.GetSize();
 
 	m_xView = sf::View(
 		sf::Vector2f{ size.x * 0.5f, size.y * 0.5f },
@@ -88,7 +89,7 @@ MainMenuScreen::MainMenuScreen(std::shared_ptr<EventBus> m_mUIEvents)
 	);
 
 	m_xView.setViewport( { {0.f, 0.f}, {1.f, 1.f} } );
-	m_xWindow->setView(m_xView);
+	m_mWindow.SetView(m_xView);
 }
 
 MainMenuScreen::~MainMenuScreen() {
@@ -98,10 +99,11 @@ MainMenuScreen::~MainMenuScreen() {
 }
 
 bool MainMenuScreen::HandleEvent(const sf::Event& e) {
-	const auto* mouse = e.getIf<sf::Event::MouseButtonPressed>();
+	const auto* mousePressed = e.getIf<sf::Event::MouseButtonPressed>();
+	//sf::Vector2i mousePosition = mousePressed->position;
 	//if( mouse == nullptr || mouse->button != sf::Mouse::Button::Left ) return false;
 	
-	auto mousePos = sf::Mouse::getPosition(*m_xWindow);
+	auto mousePos = m_mWindow.GetMousePosition();
 
 	// TODO зробить це в Screen і функцію для додачи кнопок (там вже в циклі або іншим способом чекати)
 	if( m_uStartOffline->Contains(mousePos) ) {
@@ -118,17 +120,17 @@ bool MainMenuScreen::HandleEvent(const sf::Event& e) {
 	return false;
 }
 
-void MainMenuScreen::Draw(float dt) {
-	UIElement::Draw(*m_xWindow);
+void MainMenuScreen::Draw(sf::RenderWindow& renderWindow, float dt) {
+	UIElement::Draw(renderWindow);
 
-	m_uStartOffline->Draw(*m_xWindow);
-	m_uOption->Draw(*m_xWindow);
-	m_uStartOnline->Draw(*m_xWindow);
+	m_uStartOffline->Draw(renderWindow);
+	m_uOption->Draw(renderWindow);
+	m_uStartOnline->Draw(renderWindow);
 }
 
 void MainMenuScreen::OnStartOffline() {
 	
-	m_mUIEvents->Publish( ButtonPressed{ m_uStartOffline->m_xType } );
+	m_mUIEvents->Publish( ButtonPressed{ m_uStartOffline->GetType() } );
 
 	//SoundMg().StopMusic( m_sMusicMenu );
 
@@ -137,7 +139,7 @@ void MainMenuScreen::OnStartOffline() {
 
 void MainMenuScreen::OnStartOnline() {
 	
-	m_mUIEvents->Publish( ButtonPressed{ m_uStartOnline->m_xType } );
+	m_mUIEvents->Publish( ButtonPressed{ m_uStartOnline->GetType() } );
 
 	//SoundMg().StopMusic( m_sMusicMenu );
 
@@ -146,7 +148,7 @@ void MainMenuScreen::OnStartOnline() {
 
 void MainMenuScreen::OnOption() {
 	
-	m_mUIEvents->Publish( ButtonPressed{ m_uOption->m_xType } );
+	m_mUIEvents->Publish( ButtonPressed{ m_uOption->GetType() } );
 
 	//SoundMg().StopMusic( m_sMusicMenu );
 }

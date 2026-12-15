@@ -6,16 +6,17 @@
 #include <SFML/Audio.hpp>
 
 class EventBus;
+class Window;
 
 class MainMenuScreen : public Screen {
 public:
-	MainMenuScreen(std::shared_ptr<EventBus> m_mUIEvents);
+	MainMenuScreen(Window& window, std::shared_ptr<EventBus> m_mUIEvents);
 	~MainMenuScreen();
 
 public:
 	virtual bool HandleEvent(const sf::Event& e) override;
 	virtual void Update(float dt) override{};
-	virtual void Draw(float dt) override;
+	virtual void Draw(sf::RenderWindow&	renderWindow, float dt) override;
 
 public:
 	void OnStartOffline();

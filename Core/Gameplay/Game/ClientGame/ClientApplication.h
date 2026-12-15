@@ -7,7 +7,7 @@ class EventBus;
 class GameController;
 class GameState;
 class ClientNetworkSystem;
-class Render;
+class Window;
 class ScreenManager;
 
 class ClientApplication {
@@ -44,6 +44,6 @@ private:
 	ScreenManager*			m_mScreens		= nullptr;
 	GameController*			m_mGame			= nullptr;
 
-	sf::RenderWindow*		m_mWindow		= nullptr;
-	Render*					m_mRender		= nullptr;
+	sf::RenderWindow*		m_mRenderWindow		= nullptr;
+	Window*					m_mWindow		= nullptr;
 };

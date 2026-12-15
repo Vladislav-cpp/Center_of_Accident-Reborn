@@ -5,7 +5,7 @@ class HPLabel : public IWorldView {
     public:
     HPLabel(sf::Vector2f objSize);
 
-    HPLabel* Clone() const override {
+    HPLabel* Clone() const {
         return new HPLabel(*this);
     }
 

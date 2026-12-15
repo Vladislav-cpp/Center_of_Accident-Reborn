@@ -10,7 +10,7 @@ public:
 	UIElement() : m_xSprite(m_xTexture) {};
 	virtual ~UIElement() {};
 
-	virtual UIElement* Clone() const {
+	virtual UIElement* Clone() const { // TODO: виправити клонування бо тут не вірно
 		return new UIElement(*this);
 	}
 
@@ -41,12 +41,12 @@ public:
 	UIState GetState() { return m_xState; }
 	UIType GetType() { return m_xType; }
 
-protected:
+//protected:
 	float m_fAnimationSpeed = 0.02f;
 	sf::Texture m_xTexture{};
 	sf::Sprite m_xSprite;
 
-protected:
+//protected:
 	sf::Vector2f m_vSpriteScale = {0, 0};
 	sf::Vector2f m_vSpriteOrigin = {0, 0};
 	sf::Vector2f m_vPosition = {0, 0};
@@ -59,7 +59,7 @@ protected:
 
 	std::string m_sBaseTextureFile;
 
-protected:
+//protected:
 	UIType m_xType = UIType::None;
 	UIState m_xState = UIState::Visible;
 };

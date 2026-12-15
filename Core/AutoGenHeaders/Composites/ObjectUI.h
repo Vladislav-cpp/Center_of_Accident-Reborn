@@ -2,13 +2,16 @@
 
 #include <map>
 
-#include "UIElement.h"
+#include "WorldView.h"
 #include "UIType.h"
 #include "HPLabel.h"
 
 class IObjectUI {
 public:
 	IObjectUI() = default;
+	IObjectUI(const ObjectStats* stats) {
+		SetStats(stats);
+	}
 	virtual ~IObjectUI() {
 		for(auto const& [type, view] : m_vUIViews) {
 			delete view;
@@ -26,13 +29,14 @@ public:
 		m_pStats = stats;
 	}
 
-	void AddUI(UIType type, UIElement* uiElement) {
-		m_vUIViews[type] = uiElement;
+	void AddUI(UIType type, IWorldView* wvElement) {
+		wvElement->SetInfo(m_pStats);
+		m_vUIViews[type] = wvElement;
 
-		uiElement->Reload();
+		wvElement->Reload();
 	}
 
-	UIElement* GetUI(UIType type) const {
+	IWorldView* GetUI(UIType type) const {
 		auto it = m_vUIViews.find(type);
 		return (it != m_vUIViews.end()) ? it->second : nullptr;
 	}
@@ -58,13 +62,16 @@ public:
 	}
 
 public:
-	const void Draw(sf::RenderWindow& window, float time) {
-		for(auto const& [type, view] : m_vUIViews) view->Draw(window, time);
+	void Draw(sf::RenderWindow& window, float time) const {
+		for(auto const& [type, view] : m_vUIViews) {
+			view->UpdateProperties();
+			view->Draw(window, time);
+		}
 	}
 
 private:
 	// TODO : кароче тут мабуть мапа не підійде бо тут треба порядок малювання UI елементів, тому треба буде зробити щось інше поки так
-		std::map<UIType, UIElement*> m_vUIViews;
+		std::map<UIType, IWorldView*> m_vUIViews;
 
 		const ObjectStats* m_pStats = nullptr;
 };

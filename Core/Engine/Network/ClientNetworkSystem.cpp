@@ -363,9 +363,9 @@ void ClientNetworkSystem::WorldUpdate(const WorldState& worldState) {
 		WAIPlayers(),
 		worldState.BotsRst,
 		[&](int id, const auto& st){
-			auto obj = CharacterFactory::Instance().CreateAIPlayer<StaticStatsDust>();
+			auto obj = CharacterFactory::Instance().CreateMapObject<AICharacter>(GlobalObjectStats[0]);
 			obj->SetCoord(st.m_vCoord);
-			obj->SetHP(st.HP);
+			obj->m_pStats->Apply( { .stat = StatType::Health, .type = ModifierType::Set, .value = (float)st.HP} );
 			obj->SetID(st.ID);
 			return obj;
 		}
@@ -375,10 +375,10 @@ void ClientNetworkSystem::WorldUpdate(const WorldState& worldState) {
 		WHumanPlayers(),
 		worldState.PlayerRst,
 		[&](int id, const auto& st){
-			auto obj = CharacterFactory::Instance().CreateHumanPlayer<StaticStatsUfo>(-1);
+			auto obj = CharacterFactory::Instance().CreateMapObject<PlayerCharacter>(GlobalObjectStats[1]);
 			obj->SetCoord(st.m_vCoord);
 			obj->SetID(st.ID);
-			obj->SetHP(st.HP);
+			obj->m_pStats->Apply( { .stat = StatType::Health, .type = ModifierType::Set, .value = (float)st.HP} );
 			return obj;
 		},
 		m_iMyID
@@ -388,12 +388,12 @@ void ClientNetworkSystem::WorldUpdate(const WorldState& worldState) {
 		WProjectiles(),
 		worldState.Projectiles,
 		[&](int id, const auto& st){
-			auto obj = CharacterFactory::Instance().CreateAIPlayer<StaticStatsProjectile, Projectile>(-1, sf::Vector2f{0, 0}, sf::Vector2f{0, 0});
-			obj->SetCoord(st.m_vCoord);
-			obj->SetID(st.ID);
-			obj->SetOwnerID(st.OwnerID);
-			obj->SetRotate(st.Angle);
-			return obj;
+			auto projectile = CharacterFactory::Instance().CreateMapObject<Projectile>(GunChuck);
+			projectile->SetCoord(st.m_vCoord);
+			projectile->SetID(st.ID);
+			projectile->m_pStats->Apply( { .stat = StatType::RotationAngle, .type = ModifierType::Set, .value = st.Angle} );
+			projectile->m_pStats->Apply( { .stat = StatType::OwnerID, .type = ModifierType::Set, .value = (float)st.OwnerID} );
+			return projectile;
 		}
 	);
 
